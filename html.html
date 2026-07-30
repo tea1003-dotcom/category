@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中生物會考總複習 - 生物的命名與分類</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .tab-active {
+            border-bottom: 4px solid #16a34a;
+            color: #15803d;
+            font-weight: 700;
+        }
+        .svg-transition {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header Section -->
+    <header class="bg-emerald-800 text-white py-6 px-4 shadow-md">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-emerald-600 text-emerald-100 text-xs px-3 py-1 rounded-full font-bold tracking-wide uppercase">國中生物會考衝刺</span>
+                <h1 class="text-2xl md:text-3xl font-black mt-1">🌿 生物的命名與分類大破解</h1>
+            </div>
+            <div class="text-right text-emerald-100 text-sm hidden md:block">
+                <span>🎯 破解常見陷阱迷思</span><br>
+                <span>💡 打造滿分觀念腦</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-around border-b border-slate-200">
+            <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-button tab-active py-4 px-2 md:px-6 flex items-center gap-2 text-sm md:text-base font-medium transition-all">
+                🧪 互動學習實驗室
+            </button>
+            <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-button py-4 px-2 md:px-6 flex items-center gap-2 text-sm md:text-base font-medium text-slate-500 hover:text-emerald-600 transition-all">
+                ✏️ 迷思觀念大挑戰
+            </button>
+            <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-button py-4 px-2 md:px-6 flex items-center gap-2 text-sm md:text-base font-medium text-slate-500 hover:text-emerald-600 transition-all">
+                📚 重點筆記對照表
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto w-full flex-grow p-4 md:p-6">
+
+        <!-- TAB 1: 互動學習實驗室 -->
+        <section id="tab1" class="tab-content space-y-8">
+            <!-- Lab Intro -->
+            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
+                <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2">
+                    💡 歡迎來到動態微觀實驗室！
+                </h2>
+                <p class="text-sm text-emerald-700 mt-1">透過調整下方控制項，親眼觀察細胞構造差異與植物演化關鍵構造，破解「有膜無膜」、「有無維管束」的常見陷阱！</p>
+            </div>
+
+            <!-- Experiment 1: 原核細胞 vs. 真核細胞 微觀切換 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-4">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        🔬 實驗 1：原核生物 vs 真核生物 構造大比對
+                    </h3>
+                    <span id="exp1-status-tag" class="bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-bold">目前顯示：原核生物（細菌）</span>
+                </div>
+
+                <!-- Controls -->
+                <div class="mb-6 bg-slate-50 p-4 rounded-lg flex flex-col md:flex-row items-center gap-4">
+                    <label class="font-bold text-slate-700 whitespace-nowrap">選擇生物類型：</label>
+                    <div class="flex gap-4 w-full md:w-auto">
+                        <button onclick="updateExp1('prokaryote')" id="btn-prokaryote" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold bg-emerald-600 text-white transition-all">原核生物（如：藍綠菌、大腸桿菌）</button>
+                        <button onclick="updateExp1('eukaryote')" id="btn-eukaryote" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold bg-slate-200 text-slate-700 transition-all">真核生物（如：酵母菌、植物細胞）</button>
+                    </div>
+                </div>
+
+                <!-- SVG Canvas -->
+                <div class="w-full bg-slate-900 rounded-xl p-4 flex justify-center items-center overflow-hidden h-72">
+                    <svg id="svg-cell" viewBox="0 0 500 250" class="w-full h-full max-w-lg">
+                        <!-- Cell Wall/Membrane -->
+                        <rect id="cell-outer" x="50" y="25" width="400" height="200" rx="40" fill="#1e293b" stroke="#10b981" stroke-width="6" class="svg-transition" />
+                        
+                        <!-- Nuclear Envelope (Dynamic) -->
+                        <circle id="cell-nucleus" cx="250" cy="125" r="55" fill="#3b82f6" fill-opacity="0" stroke="#60a5fa" stroke-width="4" stroke-dasharray="6,6" opacity="0" class="svg-transition" />
+                        
+                        <!-- DNA Strand -->
+                        <path id="cell-dna" d="M 220 125 Q 235 100 250 125 T 280 125" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" class="svg-transition" />
+
+                        <!-- Organelles (Mitochondria/Chloroplast) -->
+                        <g id="cell-organelles" opacity="0" class="svg-transition">
+                            <ellipse cx="120" cy="80" rx="25" ry="15" fill="#10b981" />
+                            <ellipse cx="380" cy="170" rx="25" ry="15" fill="#10b981" />
+                            <ellipse cx="120" cy="170" rx="20" ry="12" fill="#f59e0b" />
+                            <ellipse cx="380" cy="80" rx="20" ry="12" fill="#f59e0b" />
+                        </g>
+
+                        <!-- Labels -->
+                        <text id="lbl-dna" x="250" y="160" text-anchor="middle" fill="#f87171" font-size="14" font-weight="bold">遺傳物質 (DNA)</text>
+                        <text id="lbl-nucleus" x="250" y="80" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="bold" opacity="0">核膜 (細胞核)</text>
+                        <text id="lbl-organelles" x="120" y="115" text-anchor="middle" fill="#34d399" font-size="12" opacity="0">具膜胞器</text>
+                    </svg>
+                </div>
+
+                <!-- Focus Note -->
+                <div class="mt-4 bg-amber-50 border border-amber-200 p-4 rounded-lg">
+                    <h4 class="font-bold text-amber-900 flex items-center gap-1">💡 重點聚焦：國中會考超高頻考點！</h4>
+                    <p id="exp1-explanation" class="text-sm text-amber-800 mt-1">
+                        <strong>原核生物</strong>（細菌、藍綠菌）最大的特徵是：<span class="text-red-600 font-bold">「無核膜」</span>，DNA 直接散置於細胞質中，且<span class="text-red-600 font-bold">缺乏所有具膜胞器</span>（藍綠菌有葉綠素但沒有葉綠體！）。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Experiment 2: 植物演化樹與運輸方向 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-4">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        🪴 實驗 2：植物四大類群演化與「維管束」動態模擬
+                    </h3>
+                </div>
+
+                <!-- Range Slider -->
+                <div class="mb-6 bg-slate-50 p-4 rounded-lg space-y-2">
+                    <div class="flex justify-between items-center">
+                        <label class="font-bold text-slate-700">滑動探索演化階段：</label>
+                        <span id="plant-stage-title" class="font-bold text-emerald-700">1. 蘚苔植物 (地錢、土馬騌)</span>
+                    </div>
+                    <input type="range" id="plant-slider" min="1" max="4" value="1" step="1" oninput="updateExp2(this.value)" class="w-full accent-emerald-600 cursor-pointer">
+                    <div class="flex justify-between text-xs text-slate-500 font-bold px-1">
+                        <span>蘚苔植物</span>
+                        <span>蕨類植物</span>
+                        <span>裸子植物</span>
+                        <span>被子植物</span>
+                    </div>
+                </div>
+
+                <!-- Plant Visualizer SVG -->
+                <div class="w-full bg-slate-900 rounded-xl p-4 flex justify-center items-center overflow-hidden h-80">
+                    <svg id="svg-plant" viewBox="0 0 500 280" class="w-full h-full max-w-lg">
+                        <!-- Soil line -->
+                        <line x1="50" y1="220" x2="450" y2="220" stroke="#854d0e" stroke-width="4" />
+                        <text x="70" y="240" fill="#a16207" font-size="12">土壤層</text>
+
+                        <!-- Moss (Stage 1) -->
+                        <g id="plant-moss" opacity="1" class="svg-transition">
+                            <path d="M 220 220 C 230 190, 240 190, 250 220 C 260 190, 270 190, 280 220" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round"/>
+                            <text x="250" y="170" fill="#86efac" font-size="14" font-weight="bold" text-anchor="middle">無維管束（靠擴散作用運輸，個體矮小）</text>
+                        </g>
+
+                        <!-- Vascular Tree (Stage 2, 3, 4) -->
+                        <g id="plant-vascular" opacity="0" class="svg-transition">
+                            <!-- Main Stem -->
+                            <rect x="240" y="80" width="20" height="140" fill="#78350f" />
+                            
+                            <!-- Xylem Flow (Water - Upward Only) -->
+                            <g id="flow-water">
+                                <line x1="245" y1="210" x2="245" y2="90" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8,8">
+                                    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite" />
+                                </line>
+                                <polygon points="245,85 241,95 249,95" fill="#38bdf8" />
+                            </g>
+
+                            <!-- Phloem Flow (Nutrients - Two Way) -->
+                            <g id="flow-sugar">
+                                <line x1="255" y1="90" x2="255" y2="210" stroke="#facc15" stroke-width="4" stroke-dasharray="8,8">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="16" dur="1.5s" repeatCount="indefinite" />
+                                </line>
+                                <polygon points="255,215 251,205 259,205" fill="#facc15" />
+                                <polygon points="255,85 251,95 259,95" fill="#facc15" />
+                            </g>
+                        </g>
+
+                        <!-- Fern Leaves (Stage 2) -->
+                        <g id="plant-fern" opacity="0" class="svg-transition">
+                            <path d="M 240 120 Q 180 90 150 110 M 260 120 Q 320 90 350 110" stroke="#15803d" stroke-width="8" fill="none" stroke-linecap="round" />
+                            <text x="250" y="50" fill="#4ade80" font-size="14" font-weight="bold" text-anchor="middle">具有維管束（可長高）+ 用孢子繁殖</text>
+                        </g>
+
+                        <!-- Gymnosperm Cone (Stage 3) -->
+                        <g id="plant-gymno" opacity="0" class="svg-transition">
+                            <path d="M 240 100 Q 170 60 130 90 M 260 100 Q 330 60 370 90" stroke="#166534" stroke-width="6" fill="none" />
+                            <polygon points="250,40 235,70 265,70" fill="#b45309" />
+                            <text x="250" y="30" fill="#fde047" font-size="14" font-weight="bold" text-anchor="middle">有種子/毬果/花粉管（無花果實，胚珠裸露）</text>
+                        </g>
+
+                        <!-- Angiosperm Flower/Fruit (Stage 4) -->
+                        <g id="plant-angio" opacity="0" class="svg-transition">
+                            <circle cx="250" cy="50" r="18" fill="#ec4899" />
+                            <circle cx="250" cy="50" r="8" fill="#facc15" />
+                            <text x="250" y="20" fill="#f472b6" font-size="14" font-weight="bold" text-anchor="middle">開花植物（具果實保護種子，繁殖成功率最高）</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Focus Note -->
+                <div class="mt-4 bg-emerald-50 border border-emerald-200 p-4 rounded-lg">
+                    <h4 class="font-bold text-emerald-900 flex items-center gap-1">💡 重點聚焦：演化與運輸關鍵觀念</h4>
+                    <ul class="text-sm text-emerald-800 mt-1 space-y-1 list-disc list-inside">
+                        <li><strong>木質部（藍線）：</strong>單向運輸水分與無機鹽，方向高頻考題：<span class="text-emerald-900 font-bold">「只能由下往上」</span>！</li>
+                        <li><strong>韌皮部（黃線）：</strong>雙向運輸養分（糖類），方向：<span class="text-emerald-900 font-bold">「可由上往下，亦可由下往上」</span>。</li>
+                        <li><strong>花粉管的出現（裸子+被子）：</strong>受精作用完全擺脫對「水」的依賴，是真正適應陸地生活的關鍵演化！</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 迷思觀念大挑戰 -->
+        <section id="tab2" class="tab-content hidden space-y-6">
+            <!-- Quiz Header -->
+            <div class="bg-white rounded-xl p-6 shadow-md border border-slate-100 flex justify-between items-center">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">✏️ 國中會考生物 - 經典迷思陷阱 10 題</h2>
+                    <p class="text-xs text-slate-500 mt-1">一次一題，馬上測出你的觀念盲點！</p>
+                </div>
+                <div class="text-right">
+                    <span id="quiz-progress" class="text-lg font-black text-emerald-600">1 / 10 題</span>
+                </div>
+            </div>
+
+            <!-- Quiz Card -->
+            <div id="quiz-card" class="bg-white rounded-xl shadow-lg p-6 border border-slate-100 min-h-[400px] flex flex-col justify-between">
+                <div>
+                    <!-- Question Title -->
+                    <div class="mb-6">
+                        <span id="question-tag" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded font-bold">觀念陷阱題</span>
+                        <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-800 mt-3">
+                            題目加載中...
+                        </h3>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Explanation Box (Hidden initially) -->
+                <div id="explanation-box" class="hidden mt-6 p-4 rounded-lg bg-slate-50 border-l-4 border-emerald-500 animate-fadeIn">
+                    <h4 id="explanation-title" class="font-bold text-slate-800 flex items-center gap-2">
+                        💡 觀念大白話解析
+                    </h4>
+                    <p id="explanation-text" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        解析載入中...
+                    </p>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="mt-6 flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-md transition-all flex items-center gap-2">
+                        下一題 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result View (Hidden initially) -->
+            <div id="result-card" class="hidden bg-white rounded-xl shadow-xl p-8 border border-slate-100 text-center space-y-6">
+                <div class="inline-block p-4 bg-emerald-100 rounded-full text-4xl">🏆</div>
+                <h2 class="text-2xl font-black text-slate-800">觀念診斷報告出爐！</h2>
+                
+                <div class="text-5xl font-black text-emerald-600 my-4" id="final-score">
+                    0 <span class="text-xl text-slate-400">/ 100 分</span>
+                </div>
+
+                <div id="result-eval" class="bg-slate-50 p-6 rounded-xl text-left border border-slate-200">
+                    <!-- Dynamic evaluation comment -->
+                </div>
+
+                <button onclick="restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition-all">
+                    🔄 重新挑戰，破除迷思！
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 3: 重點筆記對照表 -->
+        <section id="tab3" class="tab-content hidden space-y-6">
+            <div class="bg-emerald-800 text-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold flex items-center gap-2">📚 觀念快查：學生常見迷思 vs 會考標準答案</h2>
+                <p class="text-sm text-emerald-200 mt-1">考前 10 分鐘必看精華，精準擊碎會考出題老師的誘答陷阱！</p>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="space-y-4">
+
+                <!-- Note 1 -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-red-500">
+                    <div class="flex items-center gap-2 text-red-600 font-bold text-sm mb-1">
+                        ❌ 常見迷思：名字有「魚」就是魚類？章魚、山椒魚、鱷魚都是魚？
+                    </div>
+                    <div class="text-slate-800 font-bold text-base md:text-lg mb-2">
+                        ⭕ 會考標準觀念：生物分類看「親緣關係與構造」，絕不看俗名！
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-600 space-y-1">
+                        <p>• <strong>章魚、墨魚、烏賊：</strong>軟體動物門（無脊椎）。</p>
+                        <p>• <strong>山椒魚、青蛙：</strong>兩生類（脊椎動物，用皮膚輔助呼吸）。</p>
+                        <p>• <strong>鱷魚、蜥蜴、烏龜：</strong>爬蟲類（脊椎動物，體表有角質鱗片或骨板）。</p>
+                        <p>• <strong>山椒魚（兩生類）與鯨魚/海豚（哺乳類）：</strong>皆非魚類！</p>
+                    </div>
+                </div>
+
+                <!-- Note 2 -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-red-500">
+                    <div class="flex items-center gap-2 text-red-600 font-bold text-sm mb-1">
+                        ❌ 常見迷思：藍綠菌（藍綠藻）有葉綠體？酵母菌是細菌？
+                    </div>
+                    <div class="text-slate-800 font-bold text-base md:text-lg mb-2">
+                        ⭕ 會考標準觀念：明確劃分原核生物與真核生物！
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-600 space-y-1">
+                        <p>• <strong>藍綠菌：</strong>屬「原核生物界」，<span class="text-red-600 font-bold">沒有葉綠體</span>，但含有葉綠素可進行光合作用。</p>
+                        <p>• <strong>酵母菌：</strong>名字有「菌」，但是屬於<span class="text-emerald-700 font-bold">「真菌界」</span>（有細胞核、單細胞、行出芽生殖），絕非原核細菌！</p>
+                    </div>
+                </div>
+
+                <!-- Note 3 -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-red-500">
+                    <div class="flex items-center gap-2 text-red-600 font-bold text-sm mb-1">
+                        ❌ 常見迷思：學名中的第一個字完全代表生物屬名，所以字首小寫？
+                    </div>
+                    <div class="text-slate-800 font-bold text-base md:text-lg mb-2">
+                        ⭕ 會考標準觀念：二名法 = 屬名 (名詞) + 種小名 (形容詞)
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-600 space-y-1">
+                        <p>• <strong>屬名：</strong>第一個字，為「名詞」，字首<span class="font-bold text-emerald-700">必須大寫</span>（表示分類親緣）。</p>
+                        <p>• <strong>種小名：</strong>第二個字，為「形容詞」，字首<span class="font-bold text-emerald-700">必須小寫</span>（描述特徵或產地）。</p>
+                        <p>• 印刷用<span class="italic">斜體</span>，手寫加<span class="underline">底線</span>。例：<span class="italic">Homo sapiens</span>。</p>
+                    </div>
+                </div>
+
+                <!-- Note 4 -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-red-500">
+                    <div class="flex items-center gap-2 text-red-600 font-bold text-sm mb-1">
+                        ❌ 常見迷思：蘚苔植物與蕨類用孢子繁殖，所以只能行無性生殖？
+                    </div>
+                    <div class="text-slate-800 font-bold text-base md:text-lg mb-2">
+                        ⭕ 會考標準觀念：孢子繁殖過程中包含精卵結合，屬於「有性生殖」！
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-600 space-y-1">
+                        <p>• 蘚苔與蕨類會產生精細胞（需靠水為介質游向卵）與卵細胞結合，因此其生活史包含<span class="font-bold text-emerald-700">有性生殖</span>。</p>
+                        <p>• 擺脫「水」限制的關鍵構造是<span class="font-bold text-emerald-700">「花粉管」</span>（裸子與被子植物才有）。</p>
+                    </div>
+                </div>
+
+                <!-- Comparative Table -->
+                <div class="bg-white rounded-xl p-5 shadow-md border border-slate-200 mt-6 overflow-x-auto">
+                    <h3 class="font-bold text-lg text-slate-800 mb-3 flex items-center gap-2">📊 五界生物核心特徵快速對照表</h3>
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr>
+                                <th class="p-3">界別</th>
+                                <th class="p-3">細胞核</th>
+                                <th class="p-3">細胞壁成分</th>
+                                <th class="p-3">主要營養方式</th>
+                                <th class="p-3">代表生物</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-800">原核生物界</td>
+                                <td class="p-3 text-red-600 font-bold">無</td>
+                                <td class="p-3">肽聚糖</td>
+                                <td class="p-3">吸收/光合(藍綠菌)</td>
+                                <td class="p-3">大腸桿菌、藍綠菌</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-800">原生生物界</td>
+                                <td class="p-3 text-emerald-600 font-bold">有</td>
+                                <td class="p-3">藻類有(纖維素) / 原生動物無</td>
+                                <td class="p-3">光合(藻類)/攝食(草履蟲)</td>
+                                <td class="p-3">石蓴、昆布、草履蟲、變形蟲</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-800">真菌界</td>
+                                <td class="p-3 text-emerald-600 font-bold">有</td>
+                                <td class="p-3">幾丁質</td>
+                                <td class="p-3">外分解後吸收 (分解者)</td>
+                                <td class="p-3">酵母菌、黑黴菌、香菇</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-800">植物界</td>
+                                <td class="p-3 text-emerald-600 font-bold">有</td>
+                                <td class="p-3">纖維素</td>
+                                <td class="p-3">光合作用 (生產者)</td>
+                                <td class="p-3">地錢、山蘇、紅松、杜鵑</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-800">動物界</td>
+                                <td class="p-3 text-emerald-600 font-bold">有</td>
+                                <td class="p-3 text-red-600 font-bold">無</td>
+                                <td class="p-3">攝食內消化 (消費者)</td>
+                                <td class="p-3">海綿、水母、海星、人類</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-4 text-center text-xs mt-8">
+        國中生物會考衝刺數位教材 • 專為會考迷思觀念設計
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Tab Switching Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-button').forEach(el => {
+                el.classList.remove('tab-active');
+                el.classList.add('text-slate-500');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const btn = document.getElementById('btn-' + tabId);
+            btn.classList.add('tab-active');
+            btn.classList.remove('text-slate-500');
+        }
+
+        // --- Experiment 1 Logic ---
+        function updateExp1(type) {
+            const nuc = document.getElementById('cell-nucleus');
+            const org = document.getElementById('cell-organelles');
+            const lblNuc = document.getElementById('lbl-nucleus');
+            const lblOrg = document.getElementById('lbl-organelles');
+            const outer = document.getElementById('cell-outer');
+            const tag = document.getElementById('exp1-status-tag');
+            const exp = document.getElementById('exp1-explanation');
+
+            const btnPro = document.getElementById('btn-prokaryote');
+            const btnEuk = document.getElementById('btn-eukaryote');
+
+            if (type === 'prokaryote') {
+                nuc.setAttribute('opacity', '0');
+                org.setAttribute('opacity', '0');
+                lblNuc.setAttribute('opacity', '0');
+                lblOrg.setAttribute('opacity', '0');
+                outer.setAttribute('stroke', '#10b981');
+                tag.innerText = '目前顯示：原核生物（細菌/藍綠菌）';
+                tag.className = 'bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-bold';
+
+                btnPro.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg font-bold bg-emerald-600 text-white transition-all';
+                btnEuk.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg font-bold bg-slate-200 text-slate-700 transition-all';
+
+                exp.innerHTML = '<strong>原核生物</strong>（細菌、藍綠菌）最大的特徵是：<span class="text-red-600 font-bold">「無核膜」</span>，DNA 直接散置於細胞質中，且<span class="text-red-600 font-bold">缺乏所有具膜胞器</span>（藍綠菌有葉綠素但沒有葉綠體！）。';
+            } else {
+                nuc.setAttribute('opacity', '1');
+                org.setAttribute('opacity', '1');
+                lblNuc.setAttribute('opacity', '1');
+                lblOrg.setAttribute('opacity', '1');
+                outer.setAttribute('stroke', '#3b82f6');
+                tag.innerText = '目前顯示：真核生物（植物/動物/真菌/原生生物）';
+                tag.className = 'bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full font-bold';
+
+                btnEuk.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg font-bold bg-emerald-600 text-white transition-all';
+                btnPro.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg font-bold bg-slate-200 text-slate-700 transition-all';
+
+                exp.innerHTML = '<strong>真核生物</strong>（包含原生生物、真菌、植物、動物界）具有完整的<span class="text-blue-600 font-bold">「核膜」包裹遺傳物質</span>，且細胞內有高階分工的<span class="text-blue-600 font-bold">具膜胞器</span>（如粒線體、葉綠體等）。';
+            }
+        }
+
+        // --- Experiment 2 Logic ---
+        function updateExp2(stage) {
+            const stages = [
+                { title: '1. 蘚苔植物 (地錢、土馬騌)', moss: 1, vascular: 0, fern: 0, gymno: 0, angio: 0 },
+                { title: '2. 蕨類植物 (筆筒樹、山蘇)', moss: 0, vascular: 1, fern: 1, gymno: 0, angio: 0 },
+                { title: '3. 裸子植物 (二葉松、紅豆杉)', moss: 0, vascular: 1, fern: 0, gymno: 1, angio: 0 },
+                { title: '4. 被子植物 (開花植物)', moss: 0, vascular: 1, fern: 0, gymno: 0, angio: 1 }
+            ];
+
+            const cur = stages[stage - 1];
+            document.getElementById('plant-stage-title').innerText = cur.title;
+
+            document.getElementById('plant-moss').setAttribute('opacity', cur.moss);
+            document.getElementById('plant-vascular').setAttribute('opacity', cur.vascular);
+            document.getElementById('plant-fern').setAttribute('opacity', cur.fern);
+            document.getElementById('plant-gymno').setAttribute('opacity', cur.gymno);
+            document.getElementById('plant-angio').setAttribute('opacity', cur.angio);
+        }
+
+        // --- TAB 2: Quiz System Logic ---
+        const quizData = [
+            {
+                q: "下列哪一種生物『不屬於』五界分類中的『魚類』，且其分類地位為『軟體動物門』？",
+                options: ["山椒魚", "青蛙", "章魚", "飛魚"],
+                ans: 2,
+                exp: "章魚屬於軟體動物門；山椒魚與青蛙是兩生類；飛魚才是真正的硬骨魚類！名字有『魚』不一定是魚，這是會考最愛的陷阱題！"
+            },
+            {
+                q: "藍綠菌（藍綠藻）在生態系中扮演生產者，關於藍綠菌的細胞構造，下列何者正確？",
+                options: ["具有葉綠體，能行光合作用", "具有核膜，將 DNA 包裹在細胞核內", "具有細胞壁，且不具核膜", "屬於真核生物界的原生藻類"],
+                ans: 2,
+                exp: "藍綠菌屬於『原核生物界』，具有細胞壁（成分為肽聚糖），沒有核膜，也沒有葉綠體！它是靠細胞質內的葉綠素行光合作用的！"
+            },
+            {
+                q: "關於二名法命名規則『Homo sapiens』（現代人），下列敘述何者『錯誤』？",
+                options: ["Homo 為屬名，字首必須大寫", "sapiens 為種小名，通常為形容詞", "Homo sapiens 為斜體字印刷，手寫時應加底線", "若兩種生物的種小名相同，代表它們親緣關係最近"],
+                ans: 3,
+                exp: "親緣關係看『屬名』！屬名相同代表同屬，親緣關係才近；種小名只是形容詞（如『taiwanensis』代表台灣產），種小名相同不代表親緣關係近！"
+            },
+            {
+                q: "酵母菌常用於釀酒與麵包發酵，下列關於酵母菌的敘述，何者正確？",
+                options: ["屬於原核生物界的細菌", "為單細胞真菌，具有細胞核與細胞壁", "具有葉綠體，可自行製造養分", "主要行孢子繁殖，無出芽生殖"],
+                ans: 1,
+                exp: "酵母菌雖然名字有『菌』，但它是『真核生物界－真菌界』的單細胞個體！具有細胞核與細胞壁（幾丁質），無葉綠體，常用『出芽生殖』繁殖！"
+            },
+            {
+                q: "蘚苔植物（如地錢）無法長得像大樹一樣高大，最主要的生理限制原因為何？",
+                options: ["無法行光合作用", "缺乏維管束構造，無法有效運輸水分與養分", "沒有角質層防止水分蒸發", "無法進行有性生殖"],
+                ans: 1,
+                exp: "蘚苔植物是最早登陸的植物，具有角質層，但『缺乏維管束』！只能靠擴散作用慢速傳遞水分，因此個體矮小，必須貼地生長。"
+            },
+            {
+                q: "裸子植物（如松、杉、柏）與被子植物（如杜鵑、水稻）的主要共同點為何？",
+                options: ["皆能開花並結出果實保護種子", "受精過程皆需要『水』作為介質", "皆具有花粉管，受精過程完全擺脫對水的依賴", "胚珠皆由子房完整包覆"],
+                ans: 2,
+                exp: "種子植物（裸子+被子）演化出『花粉管』，精細胞可經由花粉管直達卵細胞，受精作用完全不需要水！這使得它們成為陸地上最繁盛的植物。"
+            },
+            {
+                q: "將分類階層由『界』一路細分到『種』，關於階層變化的敘述，何者正確？",
+                options: ["階層越高（接近界），包含的生物種類越少", "階層越低（接近種），生物間的親緣關係越遠", "同『科』的生物，必定同『目』", "同『屬』的生物，必定同『種』"],
+                ans: 2,
+                exp: "分類階層為：界>門>綱>目>科>屬>種。若兩生物同『科』，代表它們在更高的階層（界、門、綱、目）也必定相同！"
+            },
+            {
+                q: "流感病毒與新冠病毒造成全球疫情，關於『病毒』的分類地位與構造，何者正確？",
+                options: ["屬於原核生物界", "具有完整細胞膜與細胞核", "構造主要由蛋白質外殼與內部的遺傳物質組成", "可在洋菜培養基上獨立繁殖"],
+                ans: 2,
+                exp: "病毒『不屬於五界生物』！因為它無細胞構造。病毒由蛋白質外殼與內部遺傳物質組成，必須寄生在活細胞內才能繁殖，無法在無細胞培養基上生長。"
+            },
+            {
+                q: "有關植物維管束運輸方向的敘述，下列何者完全正確？",
+                options: ["木質部運輸水分，方向可由上往下也可由下往上", "韌皮部運輸養分，方向只能由上往下", "木質部運輸水分，方向只能由下往上", "韌皮部運輸無機鹽，方向只能由下往上"],
+                ans: 2,
+                exp: "木質部運水：『只能由下往上』（根吸水往上送）；韌皮部運養分（糖類）：『雙向皆可』（葉製造往根送，或春天根儲存養分往上送）。"
+            },
+            {
+                q: "黑黴菌（黴菌）與蕈類（香菇）在生態系中扮演分解者，它們獲取養分的方式為何？",
+                options: ["行光合作用自製養分", "將消化液分泌到體外分解有機物後再吸收", "吞食固體食物顆粒進入體內消化", "寄生於藍綠菌體內"],
+                ans: 1,
+                exp: "真菌界（黴菌、蕈類、酵母菌）沒有葉綠體，屬於異營生物。它們會分泌消化酵素到體外將有機物分解，再經由細胞壁吸收（體外消化）。"
+            }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const q = quizData[currentQIndex];
+            document.getElementById('quiz-progress').innerText = `${currentQIndex + 1} / ${quizData.length} 題`;
+            document.getElementById('question-text').innerText = `${currentQIndex + 1}. ${q.q}`;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            document.getElementById('explanation-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 transition-all font-medium flex justify-between items-center';
+                btn.innerHTML = `<span>${['A', 'B', 'C', 'D'][idx]}. ${opt}</span> <span id="icon-${idx}"></span>`;
+                btn.onclick = () => checkAnswer(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQIndex];
+            const optionsBtns = document.getElementById('options-container').children;
+
+            if (selectedIndex === q.ans) {
+                score += 10;
+                optionsBtns[selectedIndex].classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                document.getElementById(`icon-${selectedIndex}`).innerText = '✓ 正確！';
+                document.getElementById(`icon-${selectedIndex}`).className = 'text-green-600 font-bold';
+            } else {
+                optionsBtns[selectedIndex].classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                document.getElementById(`icon-${selectedIndex}`).innerText = '✗ 錯誤';
+                document.getElementById(`icon-${selectedIndex}`).className = 'text-red-600 font-bold';
+
+                // Highlight correct one
+                optionsBtns[q.ans].classList.add('bg-green-50', 'border-green-400');
+                document.getElementById(`icon-${q.ans}`).innerText = '✓ 正確答案';
+                document.getElementById(`icon-${q.ans}`).className = 'text-green-600 font-bold text-xs';
+            }
+
+            // Disable all buttons
+            for (let btn of optionsBtns) {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emerald-500', 'hover:bg-emerald-50');
+            }
+
+            // Show explanation
+            document.getElementById('explanation-text').innerText = q.exp;
+            document.getElementById('explanation-box').classList.remove('hidden');
+
+            // Show next button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.remove('hidden');
+            if (currentQIndex === quizData.length - 1) {
+                nextBtn.innerText = '觀看診斷報告 🏆';
+            } else {
+                nextBtn.innerText = '下一題 ➔';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < quizData.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-card').classList.add('hidden');
+            document.getElementById('result-card').classList.remove('hidden');
+            document.getElementById('final-score').innerHTML = `${score} <span class="text-xl text-slate-400">/ 100 分</span>`;
+
+            const evalBox = document.getElementById('result-eval');
+            if (score === 100) {
+                evalBox.innerHTML = `<h3 class="font-bold text-emerald-800 text-lg">🎉 太強了！生物觀念大師！</h3><p class="text-sm text-slate-600 mt-1">你完美破解了所有會考迷思陷阱！原核真核、植物演化、二名法完全難不倒你，保持這個狀態，會考 A++ 穩拿！</p>`;
+            } else if (score >= 70) {
+                evalBox.innerHTML = `<h3 class="font-bold text-amber-800 text-lg">👍 表現優良！觀念相當清晰！</h3><p class="text-sm text-slate-600 mt-1">你已經掌握了大部分的核心觀念，僅有少數細節（如病毒構造或二名法階層）被誘答了。建議回到 Tab 3 對照表複習幾分鐘即可補齊缺口！</p>`;
+            } else {
+                evalBox.innerHTML = `<h3 class="font-bold text-red-800 text-lg">💪 還有進步空間！趕快補強迷思！</h3><p class="text-sm text-slate-600 mt-1">會考生物最愛考『看起來很像但原理不同』的陷阱（例如藍綠菌沒有葉綠體、酵母菌是真菌不是細菌）。建議仔細閱讀 Tab 3 的觀念對照表，並多操作 Tab 1 實驗室強化記憶！</p>`;
+            }
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            score = 0;
+            document.getElementById('result-card').classList.add('hidden');
+            document.getElementById('quiz-card').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Initialize Quiz on load
+        renderQuestion();
+    </script>
+</body>
+</html>
